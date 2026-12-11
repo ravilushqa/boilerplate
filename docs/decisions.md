@@ -41,6 +41,16 @@ exposed through the public ingress and keep working while the public servers dra
 and make, every developer and CI use identical versions, and Renovate updates
 them. A separate module keeps tool dependencies out of the service's `go.mod`.
 
+### `go fix` in `make check`, next to the `modernize` linter
+
+`make fix` runs `go fix ./...` before formatting, so code moves to newer language
+and library features without manual edits, and calls to functions marked
+`//go:fix inline` (in the standard library or a dependency) are migrated after
+upgrades. The golangci-lint `modernize` linter stays: it runs more modernizers
+and honours `//nolint`, which `go fix` ignores (disable a fixer with
+`go fix -NAME=false` instead). `go fix` skips fixes that would edit generated
+files, so it does not conflict with `make generate`.
+
 ### buf for protobuf, Opaque API
 
 buf lints the API (`STANDARD`), detects breaking changes and drives generation

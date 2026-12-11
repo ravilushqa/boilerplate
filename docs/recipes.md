@@ -84,3 +84,17 @@ Example: PostgreSQL.
 6. Register its metrics in the Prometheus registry created in `newApp` (`app.go`).
 7. Add the service to `compose.yaml` for local development and document the
    new variables in `.env.example` and `chart/values.yaml`.
+
+## Update Go or a dependency
+
+Renovate opens these pull requests; to do it by hand:
+
+1. Bump the `go` or `toolchain` line in `go.mod`, or run `go get example.com/mod@vX.Y.Z`.
+2. Run `make tidy`.
+3. Run `make fix` and review the diff. `go fix` rewrites code to use features
+   the new Go version allows and replaces calls to functions that the standard
+   library or a dependency marks `//go:fix inline`.
+4. Run `make check`.
+
+If CI fails on a Renovate pull request only because `git diff --exit-code`
+found changes, check out its branch, run `make fix`, commit and push.

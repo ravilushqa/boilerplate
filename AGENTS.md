@@ -31,6 +31,7 @@ and run through `go tool`.
 | List all targets | `make` |
 | Run locally | `make run` |
 | Regenerate code after editing `.proto` | `make generate` |
+| Modernize code, inline `//go:fix inline` calls (`go fix`) | `make fix` |
 | Format | `make fmt` |
 | Lint | `make lint` |
 | Test (race detector, coverage) | `make test` |
@@ -107,7 +108,8 @@ layer packages (`service/`, `repository/`, `domain/`) or `utils/`/`common/`.
 
 Step-by-step guides are in [docs/recipes.md](docs/recipes.md):
 add an HTTP endpoint, add a gRPC method, add a config option,
-add a business package, add a dependency such as a database.
+add a business package, add a dependency such as a database,
+update Go or a dependency.
 
 ## Boundaries
 

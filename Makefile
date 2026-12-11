@@ -20,6 +20,10 @@ generate: ## Generate code (protobuf, go:generate)
 	$(TOOL) buf generate
 	go generate ./...
 
+.PHONY: fix
+fix: ## Apply go fix: modernize code, inline calls marked //go:fix inline
+	go fix ./...
+
 .PHONY: fmt
 fmt: ## Format code
 	$(TOOL) golangci-lint fmt ./...
@@ -59,7 +63,7 @@ vuln: ## Check dependencies for known vulnerabilities
 	$(TOOL) govulncheck ./...
 
 .PHONY: check
-check: generate fmt tidy lint test ## Run everything CI runs; must pass before every commit
+check: generate fix fmt tidy lint test ## Run everything CI runs; must pass before every commit
 
 ##@ Build
 
