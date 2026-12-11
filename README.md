@@ -42,8 +42,8 @@ curl -s localhost:8081/debug/version # build info
 
 ## Configuration
 
-Every option is a flag and an environment variable. `go run . --help`
-prints the full reference; [.env.example](.env.example) lists the defaults.
+Every option is a flag and an environment variable (flags win).
+`go run . --help` prints the full reference.
 
 | Variable | Default | Description |
 |---|---|---|

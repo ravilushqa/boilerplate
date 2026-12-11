@@ -1,13 +1,10 @@
-# Keep the build context small and the cache stable.
-.git
-.github
-.claude
-.idea
-.vscode
-bin
-chart
-docs
-*.md
-coverage.out
-compose.yaml
-Dockerfile
+# Allowlist of what the Docker build needs: everything else stays out of the
+# build context, so local files (.env, .git, bin/) never reach the builder and
+# edits to docs or the chart do not invalidate the build cache.
+# If the build needs a new top-level directory (e.g. files for go:embed), add it here.
+*
+!go.mod
+!go.sum
+!*.go
+!internal/
+!api/

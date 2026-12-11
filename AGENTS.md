@@ -10,6 +10,20 @@ A Go service with a public **HTTP JSON API**, a public **gRPC API** and an
 internal **debug server** (health probes, Prometheus metrics, pprof).
 It ships as a distroless container and a Helm chart.
 
+## Keep only what the service uses
+
+The template ships everything a typical service needs. When a service does
+not use a part, remove it completely, with its tooling, config, tests and
+docs, instead of leaving it dormant. Do not add tooling for things the service
+does not have (no buf without `.proto` files, no Helm chart if it is deployed otherwise).
+
+| Part | Remove when | How |
+|---|---|---|
+| gRPC and protobuf: `api/`, `internal/grpcserver/`, buf, protoc plugins | the service has only an HTTP API | [recipe](docs/recipes.md#remove-grpc-and-protobuf) |
+| Helm chart: `chart/`, `make helm-lint` | it is deployed without Helm | delete them and the *Deployment* section of `README.md` |
+| Container: `Dockerfile`, `.dockerignore`, `compose.yaml`, `make docker`/`up`, the `docker` CI job | it does not run in a container | delete them |
+| `internal/greeter/` | always: it is an example | replace it with the real domain package |
+
 ## Go guidance
 
 General Go style comes from the **`go` skill** vendored in
@@ -119,7 +133,8 @@ add a business package, add a dependency such as a database.
 - Do not change public API contracts (`/v1` paths, JSON fields, `.proto`
   fields) incompatibly; run `make breaking` for protobuf.
 - Do not disable linters or skip tests to make CI green.
-- Never commit secrets; local overrides go to `.env` (git-ignored).
+- Never commit secrets. `.env` files are git-ignored, but nothing loads them
+  automatically: pass options as flags or exported environment variables.
 
 More context: [docs/architecture.md](docs/architecture.md) (how it works),
 [docs/decisions.md](docs/decisions.md) (why it is built this way).

@@ -115,11 +115,11 @@ func TestNewAppPortInUse(t *testing.T) {
 
 	first := newTestApp(t)
 
-	cfg, err := config.Parse([]string{"--http-addr=127.0.0.1:0", "--grpc-addr=" + first.grpcAddr(), "--debug-addr=127.0.0.1:0"})
+	cfg, err := config.Parse([]string{"--http-addr=" + first.httpAddr(), "--grpc-addr=127.0.0.1:0", "--debug-addr=127.0.0.1:0"})
 	require.NoError(t, err)
 
 	_, err = newApp(cfg, slog.New(slog.DiscardHandler))
-	require.ErrorContains(t, err, "grpc: listening on")
+	require.ErrorContains(t, err, "http: listening on")
 }
 
 func TestNewLogger(t *testing.T) {

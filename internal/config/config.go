@@ -5,7 +5,7 @@
 // Run the binary with --help to see the generated reference.
 //
 // To add an option: add a field with `default`, `env` and `help` tags,
-// then pass the value down from internal/app. Never read os.Getenv elsewhere.
+// then pass the value down from app.go. Never read os.Getenv elsewhere.
 package config
 
 import (
