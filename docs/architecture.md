@@ -65,8 +65,7 @@ Set the pod's `terminationGracePeriodSeconds` higher than `SHUTDOWN_TIMEOUT`.
 ## Configuration
 
 Declared once in `config` as struct tags; each option is a flag and an
-environment variable. `--help` prints the reference; `.env.example`
-lists the defaults.
+environment variable. `--help` prints the reference.
 
 ## Code generation
 

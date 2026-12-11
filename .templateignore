@@ -1,5 +1,5 @@
-# Paths that belong to the template repository only.
-# `boilerplate new` removes them from generated projects.
+# Read by `boilerplate new`: these paths exist only in the template repository
+# and are deleted from generated projects, together with this file.
 cmd
 .github/workflows/cli.yml
 docs/template.md

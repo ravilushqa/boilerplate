@@ -45,12 +45,12 @@ func TestParseEnv(t *testing.T) {
 }
 
 func TestParseFlagsOverrideEnv(t *testing.T) {
-	t.Setenv("GRPC_ADDR", ":1111")
+	t.Setenv("HTTP_ADDR", ":1111")
 
-	cfg, err := config.Parse([]string{"--grpc-addr=:2222", "--log-format=text"})
+	cfg, err := config.Parse([]string{"--http-addr=:2222", "--log-format=text"})
 	require.NoError(t, err)
 
-	require.Equal(t, ":2222", cfg.GRPC.Addr)
+	require.Equal(t, ":2222", cfg.HTTP.Addr)
 	require.Equal(t, "text", cfg.Log.Format)
 }
 

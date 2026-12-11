@@ -117,7 +117,7 @@ serviceMonitor:
   interval: 15s
   additionalLabels: {}
 
-# Environment variables passed to the container. See .env.example for all options.
+# Environment variables passed to the container. `boilerplate --help` lists all options.
 env:
   ENV: production
   LOG_FORMAT: json

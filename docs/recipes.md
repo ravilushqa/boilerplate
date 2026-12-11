@@ -49,6 +49,36 @@ Step-by-step guides for common changes. Each one ends with `make check`.
 4. Map new business errors in `toStatus`.
 5. Add cases to `internal/grpcserver/server_test.go`.
 
+## Remove gRPC and protobuf
+
+For a service with only an HTTP API. Remove everything, not just the server:
+leftover buf configs and protoc plugins are dead weight for people and agents.
+
+1. Delete the code and configs: `api/`, `internal/grpcserver/`, `buf.yaml`, `buf.gen.yaml`.
+2. `app.go`: remove the `grpcserver` and `google.golang.org/grpc` imports, the
+   `health`, `grpcSrv` and `grpcLis` fields, and every use of them (construction,
+   `listen("grpc", ...)`, `grpcAddr`, the serve goroutine, `grpc_addr` in the
+   start log, `health.Shutdown` and the graceful-stop block in `shutdown`).
+3. `app_test.go`: remove the `GRPC` subtest, the `grpc_server_handled_total`
+   assertion, the `--grpc-addr` flag and `a.grpcLis.Close()`.
+4. `internal/config/`: remove the `GRPC` field and type, and `GRPC` from
+   `TestParseDefaults`.
+5. `Makefile`: remove the `buf` lines from `generate`, `fmt` and `lint`, and the
+   `breaking` target.
+6. Tools: `cd tools && go get -tool github.com/bufbuild/buf/cmd/buf@none
+   google.golang.org/protobuf/cmd/protoc-gen-go@none
+   google.golang.org/grpc/cmd/protoc-gen-go-grpc@none`.
+7. `.golangci.yml`: remove the `protogetter` linter and the
+   `github.com/golang/protobuf` depguard rule.
+8. Port 50051 and `GRPC_ADDR`: `Dockerfile` (`EXPOSE`), `compose.yaml`,
+   `chart/values.yaml` (`ports.grpc`), `chart/templates/deployment.yaml` and
+   `service.yaml`.
+9. `.dockerignore` (`!api/`), `renovate.json` (the `grpc` group).
+10. Docs: gRPC mentions in `README.md`, `AGENTS.md`, `docs/architecture.md`,
+    and the *Add a gRPC method* recipe above.
+11. `make check`, then `grep -rni 'grpc\|proto\|buf' --exclude=go.sum .` should
+    find nothing but unrelated words.
+
 ## Add a config option
 
 1. Add a field to the right struct in `internal/config/config.go` with
@@ -56,7 +86,7 @@ Step-by-step guides for common changes. Each one ends with `make check`.
    with `embed:"" prefix:"x-" envprefix:"X_"`.
 2. Pass the value from `app.go` to the code that needs it
    (as a constructor argument, not the whole `Config`).
-3. Add it to `.env.example` and, if it differs in production, to `chart/values.yaml` (`env:`).
+3. Add it to the table in `README.md` and, if it differs in production, to `chart/values.yaml` (`env:`).
 4. Cover parsing in `internal/config/config_test.go` if it has non-trivial validation.
 
 ## Add a business package
@@ -83,4 +113,4 @@ Example: PostgreSQL.
    readiness (`ready` function passed to `debugserver.NewHandler`).
 6. Register its metrics in the Prometheus registry created in `newApp` (`app.go`).
 7. Add the service to `compose.yaml` for local development and document the
-   new variables in `.env.example` and `chart/values.yaml`.
+   new variables in `README.md` and `chart/values.yaml`.

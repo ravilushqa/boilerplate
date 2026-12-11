@@ -11,7 +11,7 @@ import (
 
 // repoAddIgnores are template files that make no sense inside an existing module.
 var repoAddIgnores = []string{
-	".git", ".github", ".claude", "api", "README.md", "AGENTS.md", "CLAUDE.md", "LICENSE",
+	".git", ".github", ".claude", "api", "README.md", "AGENTS.md", "LICENSE",
 	"go.mod", "go.sum", "tools", "buf.yaml", "buf.gen.yaml", ".golangci.yml", "renovate.json", ".gitignore",
 }
 

@@ -92,3 +92,16 @@ entry point and non-Go files. This follows the server-project layout in
 skill, which considers `internal/` unnecessary depth for applications. The rest
 of the skill's layout guidance (flat, no layer packages) still applies.
 
+### AGENTS.md only, no CLAUDE.md
+
+The `CLAUDE.md` shim that imported `AGENTS.md` is removed: one instructions
+file, no duplicates. `.editorconfig` (gofmt, `golangci-lint fmt` and `buf format`
+already define formatting) and `.env.example` (nothing loads `.env`; `--help`
+and the README list every option) are removed for the same reason.
+
+### Remove unused parts instead of keeping them dormant
+
+A generated service keeps only what it uses: a service without gRPC has no
+`api/`, buf configs or protoc plugins. Agents read every file and follow every
+target, so dormant scaffolding costs attention and invites wrong changes.
+`AGENTS.md` lists the removable parts and `docs/recipes.md` shows how.
